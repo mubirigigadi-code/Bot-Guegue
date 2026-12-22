@@ -4,7 +4,8 @@ const marketList=[
 {id:'bhdcny',symbol:'BHD/CNY',name:'BHD/CNY OTC',price:18.72,digits:4,vol:.006},{id:'eurchf',symbol:'EUR/CHF',name:'EUR/CHF OTC',price:.9412,digits:4,vol:.0007},
 {id:'eurjpy',symbol:'EUR/JPY',name:'EUR/JPY OTC',price:162.45,digits:3,vol:.025},{id:'eurusd',symbol:'EUR/USD',name:'EUR/USD OTC',price:1.0842,digits:4,vol:.0008},
 {id:'madusd',symbol:'MAD/USD',name:'MAD/USD OTC',price:.0998,digits:4,vol:.00008},{id:'qarcny',symbol:'QAR/CNY',name:'QAR/CNY OTC',price:1.975,digits:4,vol:.0008},
-{id:'sarcny',symbol:'SAR/CNY',name:'SAR/CNY OTC',price:1.918,digits:4,vol:.0008},{id:'usdars',symbol:'USD/ARS',name:'USD/ARS OTC',price:1000.25,digits:2,vol:.45}];
+{id:'sarcny',symbol:'SAR/CNY',name:'SAR/CNY OTC',price:1.918,digits:4,vol:.0008},{id:'usdars',symbol:'USD/ARS',name:'USD/ARS OTC',price:1000.25,digits:2,vol:.45},
+{id:'brent',symbol:'BRENT',name:'Brent Oil OTC',price:78.50,digits:3,vol:.09}];
 const markets=Object.fromEntries(marketList.map(m=>[m.id,{...m,candles:[]} ]));const $=id=>document.getElementById(id);let expiry=5,history=[],autoTimer=null,candleInterval=5;
 function tick(m){const o=m.price,step=m.vol;m.price=Math.max(step,m.price+(Math.random()-.49)*step);const c=m.price;m.candles.push({open:o,close:c,high:Math.max(o,c)+Math.random()*step*.5,low:Math.min(o,c)-Math.random()*step*.5});if(m.candles.length>120)m.candles.shift();}
 function seed(m){for(let i=0;i<40;i++)tick(m)}
