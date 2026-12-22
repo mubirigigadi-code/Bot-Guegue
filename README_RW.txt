@@ -1,7 +1,12 @@
-GUEGUE OTC SIGNAL PRO V4 — SINGLE PAIR MANUAL SCANNER
+GUEGUE OTC SIGNAL PRO V7
 
-Choose one OTC pair, choose expiry (5s, 15s, 30s, 1 minute), then press SCAN. The app analyzes only the selected pair. Press SCAN AGAIN manually for another analysis. No auto-trading.
+Strategy rules (DEMO):
+- EMA 9 above EMA 21, RSI 7 above 55, positive momentum and bullish candle body => BUY.
+- EMA 9 below EMA 21, RSI 7 below 45, negative momentum and bearish candle body => SELL.
+- Otherwise => WAIT.
 
-IMPORTANT: Demo only. Prices and candles are synthetic random sample data, not Pocket Option live OTC quotes. BUY/SELL/WAIT outputs are not validated trading signals. Do not use them with real money.
+You choose the pair, candle interval (5 sec / 15 sec / 1 minute), and expiry (5 sec / 15 sec / 30 sec / 1 minute). Manual Scan checks one selected pair. Auto-scan follows the app's local demo timer.
 
-Deploy all files in this folder to the root of your GitHub Pages repository, replacing the previous app.js, index.html, and style.css. Keep the manifest and icons.
+IMPORTANT: Prices and candles are synthetic demo data. This app is NOT connected to Pocket Option or live OTC quotes, and its timer is not synchronized with broker candles. Signals are not verified and must not be used for real-money trades. Test on demo only.
+
+GitHub Pages update: upload and replace index.html, app.js, style.css, sw.js, manifest.webmanifest, icon-192.png and icon-512.png, then Commit changes.
