@@ -1,5 +1,9 @@
-GUEGUE OTC SIGNAL PRO V10 - STRATEGY EDITION
+GUEGUE OTC SIGNAL PRO V11 — PRECISION REVERSAL + TREND FILTER
 
-Shyiramo files zose muri root ya GitHub Pages. Strategy ebyiri: Momentum + Rejection Wick na EMA 9 + EMA 21 Pullback. Hitamo strategy muri ENTRY STRATEGY. Pair list irimo Gold OTC, Silver OTC, Brent Oil OTC n’amafaranga OTC agaragara ku mafoto watanze. Trade imwe gusa icyarimwe muri paper demo.
+Iyi ni signals-only demo. Ntabwo ihuza Pocket Option kandi ntikoresha live OTC quotes.
 
-IMPORTANT: Iyi app ikoresha simulated/demo candles n’ibiciro by’impimbano. Ntabwo ihujwe na Pocket Option live OTC quotes kandi ntifungura trades kuri broker. Win rate na P/L ni ibipimo bya paper simulation gusa; gerageza kuri demo mbere yo gufata icyemezo icyo ari cyo cyose.
+Strategy ya Precision: trend filter ikoresha EMA 20/50 kuri 60-bar context; entry isaba rejection wick hafi ya support/resistance hamwe na RSI 7 momentum confirmation. Iyo confirmations zidahuye, itanga WAIT. Trade imwe gusa ishobora kuba OPEN icyarimwe.
+
+Expiry isanzwe ni 5 seconds. Igihe cya 5s kirimo urusaku rwinshi; iyi strategy ntisezeranya win rate cyangwa profit.
+
+Icyitonderwa: candles n'ibisubizo bya paper trading bikorerwa muri simulator. Ntibishobora kwemeza profitability kuri Pocket Option OTC. Gerageza kuri demo y'ukuri kandi wandike results z'ibura trades 500 kuri buri pair mbere yo gufata umwanzuro.

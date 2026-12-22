@@ -11,25 +11,37 @@ function tick(m){const o=m.price,delta=(Math.random()-.49)*m.vol;m.price=Math.ma
 function seed(m){for(let i=0;i<65;i++)tick(m)}Object.values(markets).forEach(seed);
 function ema(a,n){let v=a.slice(0,n).reduce((s,x)=>s+x,0)/n,k=2/(n+1);for(let i=n;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
 function analyze(m){
- const c=m.candles;if(c.length<30)return{signal:'WAIT',score:0,reason:'Waiting for enough demo candles.'};
- const closes=c.map(x=>x.close),last=c.at(-1),prev=c.at(-2),e9=ema(closes,9),e21=ema(closes,21),recent=c.slice(-20),range=Math.max(last.high-last.low,1e-12),body=Math.abs(last.close-last.open),upper=last.high-Math.max(last.open,last.close),lower=Math.min(last.open,last.close)-last.low;
- const mom=closes.at(-1)-closes.at(-5),trend=closes.at(-1)-closes.at(-12),support=Math.min(...recent.slice(0,-1).map(x=>x.low)),resistance=Math.max(...recent.slice(0,-1).map(x=>x.high));
- if($('strategy-select').value==='rejection'){
-   const nearSupport=last.low<=support+m.vol*.35,nearResistance=last.high>=resistance-m.vol*.35;
-   const bullWick=lower>=Math.max(body*1.35,range*.42)&&last.close>last.open;
-   const bearWick=upper>=Math.max(body*1.35,range*.42)&&last.close<last.open;
-   const buy=trend>0&&mom>0&&nearSupport&&bullWick,sell=trend<0&&mom<0&&nearResistance&&bearWick;
-   if(buy)return{signal:'BUY',score:78,reason:'Momentum + Rejection Wick: upward bias, support rejection and bullish momentum agree.'};
-   if(sell)return{signal:'SELL',score:78,reason:'Momentum + Rejection Wick: downward bias, resistance rejection and bearish momentum agree.'};
-   return{signal:'WAIT',score:0,reason:'Waiting for trend, support/resistance rejection wick and matching momentum.'};
+ const c=m.candles;
+ if(c.length<60)return{signal:'WAIT',score:0,reason:'Gathering at least 60 simulated candles for trend context.'};
+ const closes=c.map(x=>x.close),last=c.at(-1),prev=c.at(-2),recent=c.slice(-14),range=Math.max(last.high-last.low,1e-12),body=Math.abs(last.close-last.open),upper=last.high-Math.max(last.open,last.close),lower=Math.min(last.open,last.close)-last.low;
+ const htf=closes.slice(-60),htfFast=ema(htf,20),htfSlow=ema(htf,50),localFast=ema(closes.slice(-30),9),localSlow=ema(closes.slice(-30),20);
+ const changes=[];for(let i=Math.max(1,closes.length-8);i<closes.length;i++)changes.push(closes[i]-closes[i-1]);
+ let gains=0,losses=0;changes.slice(-7).forEach(v=>{if(v>0)gains+=v;else losses-=v});const rs=losses===0?100:gains/Math.max(losses,1e-12),rsi=100-(100/(1+rs));
+ const support=Math.min(...recent.slice(0,-1).map(x=>x.low)),resistance=Math.max(...recent.slice(0,-1).map(x=>x.high));
+ const nearSupport=last.low<=support+m.vol*.45,nearResistance=last.high>=resistance-m.vol*.45;
+ const bullWick=lower>=Math.max(body*1.5,range*.48)&&last.close>last.open;
+ const bearWick=upper>=Math.max(body*1.5,range*.48)&&last.close<last.open;
+ const trendUp=htfFast>htfSlow&&localFast>localSlow,trendDown=htfFast<htfSlow&&localFast<localSlow;
+ const bullMomentum=rsi>=50&&rsi<=68&&last.close>prev.close,bearMomentum=rsi<=50&&rsi>=32&&last.close<prev.close;
+ if($('strategy-select').value==='precision'){
+   const buy=trendUp&&nearSupport&&bullWick&&bullMomentum;
+   const sell=trendDown&&nearResistance&&bearWick&&bearMomentum;
+   if(buy)return{signal:'BUY',score:84,reason:`Precision Reversal: 60-bar trend UP, support rejection, bullish wick and RSI ${rsi.toFixed(0)} momentum agree. DEMO only.`};
+   if(sell)return{signal:'SELL',score:84,reason:`Precision Reversal: 60-bar trend DOWN, resistance rejection, bearish wick and RSI ${rsi.toFixed(0)} momentum agree. DEMO only.`};
+   return{signal:'WAIT',score:0,reason:`No complete setup. Need aligned trend + level rejection + wick + RSI confirmation (RSI ${rsi.toFixed(0)}).`};
  }
- const trendUp=e9>e21&&trend>0,trendDown=e9<e21&&trend<0;
- const nearEma=Math.abs(last.close-e9)<=m.vol*1.25||Math.abs(last.low-e9)<=m.vol*.7||Math.abs(last.high-e9)<=m.vol*.7;
+ if($('strategy-select').value==='rejection'){
+   const buy=trendUp&&nearSupport&&bullWick&&bullMomentum,sell=trendDown&&nearResistance&&bearWick&&bearMomentum;
+   if(buy)return{signal:'BUY',score:78,reason:'Trend-filtered bullish support rejection and momentum agree.'};
+   if(sell)return{signal:'SELL',score:78,reason:'Trend-filtered bearish resistance rejection and momentum agree.'};
+   return{signal:'WAIT',score:0,reason:'Waiting for trend, level rejection, wick and momentum confirmation.'};
+ }
+ const nearEma=Math.abs(last.close-localFast)<=m.vol*1.25||Math.abs(last.low-localFast)<=m.vol*.7||Math.abs(last.high-localFast)<=m.vol*.7;
  const buy=trendUp&&nearEma&&last.close>last.open&&last.close>prev.close;
  const sell=trendDown&&nearEma&&last.close<last.open&&last.close<prev.close;
- if(buy)return{signal:'BUY',score:80,reason:'EMA 9 + EMA 21 Pullback: bullish EMA alignment, pullback near EMA and bullish continuation candle.'};
- if(sell)return{signal:'SELL',score:80,reason:'EMA 9 + EMA 21 Pullback: bearish EMA alignment, pullback near EMA and bearish continuation candle.'};
- return{signal:'WAIT',score:0,reason:'Waiting for EMA trend alignment, pullback near EMA and continuation candle.'};
+ if(buy)return{signal:'BUY',score:80,reason:'EMA pullback: higher trend aligned, local pullback near EMA and bullish continuation.'};
+ if(sell)return{signal:'SELL',score:80,reason:'EMA pullback: higher trend aligned, local pullback near EMA and bearish continuation.'};
+ return{signal:'WAIT',score:0,reason:'Waiting for aligned EMA trend, pullback and continuation candle.'};
 }
 function fmt(m,v=m.price){return v.toFixed(m.digits)}function selected(){return markets[$('pair-select').value]||markets.gold}function drawChart(){let cv=$('price-chart'),ctx=cv.getContext('2d'),m=selected(),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0b1521';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#213449';ctx.lineWidth=1;for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(0,h*i/6);ctx.lineTo(w,h*i/6);ctx.stroke()}let data=m.candles.slice(-54);if(!data.length)return;let lo=Math.min(...data.map(x=>x.low)),hi=Math.max(...data.map(x=>x.high)),pad=(hi-lo)*.16||m.vol,min=lo-pad,max=hi+pad,y=v=>h-(v-min)/(max-min)*h,step=w/data.length;data.forEach((c,i)=>{let x=i*step+step/2,up=c.close>=c.open;ctx.strokeStyle=up?'#25d6a0':'#ff647c';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();ctx.fillRect(x-step*.29,Math.min(y(c.open),y(c.close)),step*.58,Math.max(3,Math.abs(y(c.open)-y(c.close))))});let vals=data.map(c=>c.close);[9,21].forEach((n,j)=>{let arr=[];for(let i=0;i<vals.length;i++){let s=vals.slice(0,i+1);arr.push(s.length<n?null:ema(s,n))}ctx.beginPath();ctx.strokeStyle=j?'#e8b96b':'#69a9ff';ctx.lineWidth=2;let started=false;arr.forEach((v,i)=>{if(v===null)return;let x=i*step+step/2,yy=y(v);if(!started){ctx.moveTo(x,yy);started=true}else ctx.lineTo(x,yy)});ctx.stroke()});ctx.fillStyle='#a8b8c8';ctx.font='20px sans-serif';ctx.fillText(fmt(m),w-130,28)}
 function renderStats(){let open=paperTrades.filter(t=>t.status==='OPEN');$('trade-wins').textContent=stats.wins;$('trade-losses').textContent=stats.losses;$('open-trades').textContent=open.length;$('open-count').textContent=open.length;$('paper-profit').textContent=(stats.profit>=0?'+':'-')+'$'+Math.abs(stats.profit).toFixed(2);$('paper-profit').style.color=stats.profit>=0?'#08784f':'#a52d43';$('wins').textContent=stats.wins;$('losses').textContent=stats.losses;$('total').textContent=scanCount;$('win-rate').textContent=(stats.wins+stats.losses)?Math.round(stats.wins/(stats.wins+stats.losses)*100)+'%':'—';$('open-list').innerHTML=open.length?open.map(t=>`<div class="trade-row"><div><b>${t.pair} · ${t.side}</b><small>Entry ${t.entry} · closes in ${t.left}s</small></div><span class="tag ${t.side.toLowerCase()}">OPEN</span></div>`).join(''):'<div class="empty">No open paper trades.</div>'}
