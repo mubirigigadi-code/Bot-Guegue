@@ -1,0 +1,11 @@
+// Cloudflare Worker proxy for OTCharts. Store OTCHARTS_API_KEY as a Worker Secret.
+const BASE='https://otcharts.com';
+const TF=new Set(['5','15','30','60']);
+const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store'};
+function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{...cors,'Content-Type':'application/json; charset=utf-8'}})}
+export default {async fetch(request,env){const url=new URL(request.url);if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});if(request.method!=='GET')return reply({error:'GET only'},405);if(!env.OTCHARTS_API_KEY)return reply({error:'Worker secret OTCHARTS_API_KEY is missing.'},500);
+ let target;if(url.pathname==='/api/symbols'){const venue=url.searchParams.get('venue')||'otc';if(venue!=='otc')return reply({error:'Only Pocket Option OTC is enabled.'},400);target=new URL('/v1/symbols',BASE);target.searchParams.set('venue','otc');}
+ else if(url.pathname==='/api/candles'){const venue=url.searchParams.get('venue')||'otc',symbol=url.searchParams.get('symbol')||'',tf=url.searchParams.get('tf')||'5',limit=url.searchParams.get('limit')||'100';if(venue!=='otc')return reply({error:'Only Pocket Option OTC is enabled.'},400);if(!/^[A-Za-z0-9_#-]{2,40}$/.test(symbol))return reply({error:'Invalid symbol.'},400);if(!TF.has(tf))return reply({error:'Timeframe must be 5, 15, 30 or 60 seconds.'},400);if(!/^\d{1,3}$/.test(limit)||Number(limit)<25||Number(limit)>300)return reply({error:'Limit must be 25–300.'},400);target=new URL('/v1/candles',BASE);for(const k of ['venue','symbol','tf','limit'])target.searchParams.set(k,k==='venue'?'otc':k==='symbol'?symbol:k==='tf'?tf:limit);}
+ else return reply({error:'Unknown route. Use /api/symbols or /api/candles.'},404);
+ try{const upstream=await fetch(target.toString(),{headers:{'Authorization':`Bearer ${env.OTCHARTS_API_KEY}`,'Accept':'application/json','User-Agent':'GUEGUE-OTC-SIGNAL-PRO/8.0'}});const body=await upstream.text();return new Response(body,{status:upstream.status,headers:{...cors,'Content-Type':upstream.headers.get('Content-Type')||'application/json'}});}catch(e){return reply({error:'Could not reach OTCharts: '+e.message},502);}
+}};

@@ -1,1 +1,20 @@
-{"name":"GUEGUE PRICE ACTION PRO","short_name":"GUEGUE PA PRO","start_url":"./","display":"standalone","background_color":"#0b1220","theme_color":"#0b1220"}
+{
+  "name": "GUEGUE OTC SIGNAL PRO",
+  "short_name": "Guegue Signals",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c131d",
+  "theme_color": "#101722",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
