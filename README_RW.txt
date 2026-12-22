@@ -1,9 +1,14 @@
-GUEGUE OTC SIGNAL PRO V11 — PRECISION REVERSAL + TREND FILTER
+GUEGUE OTC SIGNAL PRO V12 — M1–5S PRECISION PULSE
 
-Iyi ni signals-only demo. Ntabwo ihuza Pocket Option kandi ntikoresha live OTC quotes.
+IMPORTANT: DEMO ONLY. All candles and prices are simulated locally. This app is NOT connected to Pocket Option or any live OTC feed.
 
-Strategy ya Precision: trend filter ikoresha EMA 20/50 kuri 60-bar context; entry isaba rejection wick hafi ya support/resistance hamwe na RSI 7 momentum confirmation. Iyo confirmations zidahuye, itanga WAIT. Trade imwe gusa ishobora kuba OPEN icyarimwe.
+- Chart timeframe: fixed M1 (one-minute candles).
+- Signal scan: every 5 seconds in Auto Scan mode.
+- Paper expiry: fixed at 5 seconds.
+- Strategy: EMA 20/50 trend + RSI 7 + short-term momentum + rejection/continuation confirmation.
+- Pairs: simulated Gold OTC, Silver OTC, Brent Oil OTC and currency OTC examples.
+- One paper position at a time.
 
-Expiry isanzwe ni 5 seconds. Igihe cya 5s kirimo urusaku rwinshi; iyi strategy ntisezeranya win rate cyangwa profit.
+The 5-second pulse re-evaluates the currently forming M1 candle; it does not create a new M1 candle every five seconds. Simulated results do not establish profitability or predict broker OTC prices. Use only for interface and rule testing.
 
-Icyitonderwa: candles n'ibisubizo bya paper trading bikorerwa muri simulator. Ntibishobora kwemeza profitability kuri Pocket Option OTC. Gerageza kuri demo y'ukuri kandi wandike results z'ibura trades 500 kuri buri pair mbere yo gufata umwanzuro.
+GitHub Pages: upload index.html, app.js, style.css, sw.js and README_RW.txt to the repository root. Keep manifest and icons.
