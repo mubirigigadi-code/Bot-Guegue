@@ -1,14 +1,19 @@
-GUEGUE OTC SIGNAL PRO V12 — M1–5S PRECISION PULSE
+GUEGUE OTC SIGNAL PRO V14 - USER SETTINGS
 
-IMPORTANT: DEMO ONLY. All candles and prices are simulated locally. This app is NOT connected to Pocket Option or any live OTC feed.
+Iyi ni demo signals-only. Ikoresha simulated candles/prices; ntabwo ihujwe na live Pocket Option OTC feed kandi ntifungura trades kuri broker.
 
-- Chart timeframe: fixed M1 (one-minute candles).
-- Signal scan: every 5 seconds in Auto Scan mode.
-- Paper expiry: fixed at 5 seconds.
-- Strategy: EMA 20/50 trend + RSI 7 + short-term momentum + rejection/continuation confirmation.
-- Pairs: simulated Gold OTC, Silver OTC, Brent Oil OTC and currency OTC examples.
-- One paper position at a time.
+Ibyo ukoresha:
+- Candle timeframe: 5 seconds, 15 seconds cyangwa 1 minute (uhitamo wowe).
+- Trade expiry: 5 seconds, 15 seconds, 30 seconds cyangwa 1 minute (uhitamo wowe).
+- Manual Scan: kanda SCAN SELECTED PAIR igihe ubishakiye.
+- Auto Scan: shyira akamenyetso kuri Auto-scan kugira ngo isuzume buri masegonda 5; uyikureho kugira ngo ihagarare.
+- Strategy: EMA 9/21, RSI 7 (BUY hejuru ya 55; SELL munsi ya 45), momentum na candle confirmation.
+- Pairs: OTC currency pairs, Gold, Silver, Palladium, Platinum na Brent Oil.
 
-The 5-second pulse re-evaluates the currently forming M1 candle; it does not create a new M1 candle every five seconds. Simulated results do not establish profitability or predict broker OTC prices. Use only for interface and rule testing.
+Kuyishyira muri GitHub:
+1. Fungura ZIP.
+2. Upload files zo muri GUEGUE_M1_5S_OLD_STYLE muri folder yihariye, urugero v14/.
+3. Ntusimbuze root files za bots zawe zindi.
+4. Fungura: https://USERNAME.github.io/REPOSITORY/v14/ (hindura USERNAME na REPOSITORY ukoresheje GitHub Pages URL yawe).
 
-GitHub Pages: upload index.html, app.js, style.css, sw.js and README_RW.txt to the repository root. Keep manifest and icons.
+Ibisubizo bya demo ntabwo byemeza profitability cyangwa win rate. Gerageza kuri demo gusa.
