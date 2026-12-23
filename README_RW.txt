@@ -1,19 +1,19 @@
-GUEGUE OTC SIGNAL PRO V14 - USER SETTINGS
+GUEGUE OTC SIGNAL PRO V15 — PRICE ACTION + MARKET STRUCTURE + PULLBACK
 
-Iyi ni demo signals-only. Ikoresha simulated candles/prices; ntabwo ihujwe na live Pocket Option OTC feed kandi ntifungura trades kuri broker.
+DEFAULT SETTINGS
+- Candle timeframe: 5 seconds
+- Expiry: 15 seconds
+- Scan: Manual or Auto (user chooses)
+- Assets: OTC asset selector includes Gold, Silver, Palladium, Platinum, Brent Oil and currency pairs.
 
-Ibyo ukoresha:
-- Candle timeframe: 5 seconds, 15 seconds cyangwa 1 minute (uhitamo wowe).
-- Trade expiry: 5 seconds, 15 seconds, 30 seconds cyangwa 1 minute (uhitamo wowe).
-- Manual Scan: kanda SCAN SELECTED PAIR igihe ubishakiye.
-- Auto Scan: shyira akamenyetso kuri Auto-scan kugira ngo isuzume buri masegonda 5; uyikureho kugira ngo ihagarare.
-- Strategy: EMA 9/21, RSI 7 (BUY hejuru ya 55; SELL munsi ya 45), momentum na candle confirmation.
-- Pairs: OTC currency pairs, Gold, Silver, Palladium, Platinum na Brent Oil.
+STRATEGY
+BUY: bullish market structure (higher highs and higher lows), upward impulse, pullback, then bullish rejection/confirmation candle.
+SELL: bearish market structure (lower highs and lower lows), downward impulse, pullback, then bearish rejection/confirmation candle.
+WAIT: if structure, pullback or confirmation is unclear.
 
-Kuyishyira muri GitHub:
-1. Fungura ZIP.
-2. Upload files zo muri GUEGUE_M1_5S_OLD_STYLE muri folder yihariye, urugero v14/.
-3. Ntusimbuze root files za bots zawe zindi.
-4. Fungura: https://USERNAME.github.io/REPOSITORY/v14/ (hindura USERNAME na REPOSITORY ukoresheje GitHub Pages URL yawe).
+IMPORTANT
+This is an offline demo simulator using generated candles. It is not connected to Pocket Option and does not receive live OTC prices. The strategy is an original rules-based interpretation of the video summary, not a verified copy of the creator's exact rules. No win rate or profit is guaranteed.
 
-Ibisubizo bya demo ntabwo byemeza profitability cyangwa win rate. Gerageza kuri demo gusa.
+GITHUB PAGES
+Upload the files in this folder to a new repository folder such as /v15/ to keep older versions unchanged. Open:
+https://YOUR-USERNAME.github.io/YOUR-REPO/v15/
