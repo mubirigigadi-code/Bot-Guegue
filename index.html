@@ -1,54 +1,13 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101722"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Guegue Signals">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<title>GUEGUE OTC SIGNAL PRO</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<header><div><div class="eyebrow">GUEGUE TRADING TOOLS</div><h1>OTC SIGNAL PRO</h1></div><span class="pill">V15 • DEMO</span></header>
-<div class="warning"><b>DEMO MODE</b> — simulated candles only. Not connected to Pocket Option live OTC quotes. Signals and results are for strategy testing, not real trades or guaranteed profits.</div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Guegue Signals"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>GUEGUE OTC SIGNAL PRO</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><div class="eyebrow">GUEGUE TRADING TOOLS</div><h1>GPT PRECISION PRO</h1></div><span class="pill">V1 • DEMO</span></header>
+<div class="warning"><b>DEMO MODE</b> — simulated candles only. Not connected to Pocket Option live OTC quotes. Eight checks are calculated from simulated price action. Signals are for testing only, not trade instructions.</div>
 <main>
-<section class="top">
- <div><span class="muted">SELECTED PAIR</span><strong id="pair-display">Gold OTC</strong></div>
- <div><span class="muted">CANDLE</span><strong id="candle-display">5 SEC</strong></div>
- <div><span class="muted">EXPIRY</span><strong id="expiry-display">15 SEC</strong></div>
-</section>
-<section class="panel">
- <div class="panel-head"><h2>Choose market</h2><span class="muted">Price Action • Structure • Pullback</span></div>
- <label class="field-label" for="pair-select">OTC pair</label><select id="pair-select"></select>
- <label class="field-label" for="candle-interval">Candle timeframe (choose yourself)</label>
- <select id="candle-interval"><option value="5" selected>5-second candle</option><option value="15">15-second candle</option><option value="60">1-minute candle</option></select>
- <label class="field-label">Expiry time (choose yourself)</label>
- <div class="expiry-options" id="expiry-options">
-  <button class="expiry" data-seconds="5">5 sec</button><button class="expiry active" data-seconds="15">15 sec</button><button class="expiry" data-seconds="30">30 sec</button><button class="expiry" data-seconds="60">1 minute</button>
- </div>
- <div class="auto-row"><label class="auto-label"><input type="checkbox" id="auto-scan"> Auto-scan on selected candle timer</label><span id="auto-status" class="auto-status">OFF</span></div>
- <button id="scan-now" class="scan-now">SCAN SELECTED PAIR</button>
- <div id="scan-result" class="scan-result"><b>READY TO SCAN</b><span>Select a pair and settings, then tap Scan.</span></div>
- <p class="hint">Manual Scan checks only when you press the button. Auto Scan checks at the selected candle interval. The demo timer is independent of Pocket Option.</p>
-</section>
-<section class="panel selected-card">
- <div class="panel-head"><div><div class="symbol" id="selected-symbol">XAU</div><h2 id="selected-name">Gold OTC</h2></div><span class="live-dot"></span></div>
- <div class="price" id="selected-price">—</div><div id="selected-signal" class="signal wait">NOT SCANNED</div>
- <p id="selected-reason">Waiting for a valid market-structure and pullback setup.</p><small id="selected-score">Setup quality: —</small>
- <div class="meter"><i id="score-meter"></i></div>
-</section>
-<section class="panel">
- <div class="panel-head"><h2>Strategy rules</h2><span class="muted">Lena-style interpretation</span></div>
- <div class="rule"><b class="buy-text">BUY</b><p>Bullish structure (higher highs / higher lows), upward impulse, pullback, then bullish rejection/confirmation candle.</p></div>
- <div class="rule"><b class="sell-text">SELL</b><p>Bearish structure (lower highs / lower lows), downward impulse, pullback, then bearish rejection/confirmation candle.</p></div>
- <div class="rule"><b>WAIT</b><p>Structure is unclear, pullback is not complete, or the confirmation candle does not agree.</p></div>
- <p class="hint">This is an original rules-based interpretation of the video summary, not a verified copy of the creator's exact private entry rules.</p>
-</section>
+<section class="top"><div><span class="muted">SELECTED PAIR</span><strong id="pair-display">Gold OTC</strong></div><div><span class="muted">EXPIRY</span><strong id="expiry-display">5 SEC</strong></div><div><span class="muted">MODE</span><strong id="status">MANUAL SCAN</strong></div></section>
+<section class="panel"><div class="panel-head"><h2>Choose market</h2><span class="muted">8-CHECK PRECISION ENGINE • one pair at a time</span></div><label class="field-label" for="pair-select">OTC pair</label><select id="pair-select"></select><label class="field-label">Expiry time</label><div class="expiry-options" id="expiry-options"><button class="expiry active" data-seconds="5">5 sec</button><button class="expiry" data-seconds="15">15 sec</button><button class="expiry" data-seconds="30">30 sec</button><button class="expiry" data-seconds="60">1 minute</button></div><label class="field-label" for="candle-interval">Candle timeframe (choose yourself)</label><select id="candle-interval"><option value="5">5-second candle</option><option value="15">15-second candle</option><option value="60">1-minute candle</option></select>
+<div class="auto-row"><label class="auto-label"><input type="checkbox" id="auto-scan"> Auto-scan on selected candle timer</label><span id="auto-status" class="auto-status">OFF</span></div>
+<button id="scan-now" class="scan-now">SCAN SELECTED PAIR</button><div id="scan-result" class="scan-result"><b>READY TO SCAN</b><span>Select a pair and expiry, then tap Scan.</span></div><p class="hint">Only the selected pair is analyzed when you press Scan. Auto-scan checks the selected pair once per selected demo candle interval. The timer is not synchronized with Pocket Option. Sample data is not live broker data.</p></section>
+<section class="panel selected-card"><div class="panel-head"><div><span class="symbol" id="selected-symbol">XAU</span><h2 id="selected-name">Gold OTC</h2></div><span class="live-dot"></span></div><div class="price" id="selected-price">—</div><div id="selected-signal" class="signal wait">NOT SCANNED</div><p id="selected-reason">Choose your settings and scan this pair.</p><small id="selected-score">Rule score: —</small></section>
 <section class="panel"><div class="panel-head"><h2>Signal history</h2><button id="clear">Clear</button></div><div id="history" class="history"><div class="empty">No scans yet.</div></div></section>
-<section class="panel">
- <div class="panel-head"><h2>Demo performance tracker</h2><span class="muted">Manual outcome logging</span></div>
- <div class="stats"><div><b id="total">0</b><span>Total logged</span></div><div><b id="wins">0</b><span>Wins</span></div><div><b id="losses">0</b><span>Losses</span></div></div>
- <div class="outcome-actions"><button id="log-win">Log WIN</button><button id="log-loss">Log LOSS</button><button id="reset-stats">Reset</button></div>
- <p class="hint">Log a result only after the selected expiry has passed. Do not treat simulated results as broker performance.</p>
-</section>
-<section class="panel"><h2>Install on iPhone</h2><ol><li>Open the hosted page in Safari.</li><li>Tap Share → Add to Home Screen → Add.</li></ol></section>
-</main>
-<footer>GUEGUE OTC SIGNAL PRO V15 • Price Action + Market Structure + Pullback • Signals only • Demo simulation</footer>
-<script src="app.js"></script></body></html>
+<section class="panel"><div class="panel-head"><h2>Performance tracker</h2><span class="muted">Manual outcome logging</span></div><div class="stats"><div><b id="total">0</b><span>Total logged</span></div><div><b id="wins">0</b><span>Wins</span></div><div><b id="losses">0</b><span>Losses</span></div><div><b id="winrate">—</b><span>Logged win rate</span></div></div><div class="expiry-options"><button id="log-win" class="expiry">Log WIN</button><button id="log-loss" class="expiry">Log LOSS</button></div><p class="hint">Log demo outcomes honestly after each expiry. This tracker does not validate signals automatically.</p></section>
+<section class="panel"><h2>Install on iPhone</h2><ol><li>Open this hosted page in Safari.</li><li>Tap Share → Add to Home Screen → Add.</li></ol></section></main><footer>GUEGUE GPT PRECISION PRO V1 • 8-check demo engine • Signals only • No auto-trading</footer><script src="app.js"></script></body></html>

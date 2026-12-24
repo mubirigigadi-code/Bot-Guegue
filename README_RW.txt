@@ -1,19 +1,21 @@
-GUEGUE OTC SIGNAL PRO V15 — PRICE ACTION + MARKET STRUCTURE + PULLBACK
+GUEGUE GPT PRECISION PRO V1
 
-DEFAULT SETTINGS
-- Candle timeframe: 5 seconds
-- Expiry: 15 seconds
-- Scan: Manual or Auto (user chooses)
-- Assets: OTC asset selector includes Gold, Silver, Palladium, Platinum, Brent Oil and currency pairs.
+DEMO ONLY: Iyi app ikoresha simulated candles/prices. Ntabwo ihujwe na Pocket Option live OTC quotes kandi ntishyira orders.
 
-STRATEGY
-BUY: bullish market structure (higher highs and higher lows), upward impulse, pullback, then bullish rejection/confirmation candle.
-SELL: bearish market structure (lower highs and lower lows), downward impulse, pullback, then bearish rejection/confirmation candle.
-WAIT: if structure, pullback or confirmation is unclear.
+Strategy: 8 checks
+1. Higher trend (EMA 50/200)
+2. EMA 9/21 direction
+3. Momentum
+4. RSI 7 zone
+5. Candle body confirmation
+6. Previous candle context
+7. Price vs EMA 21
+8. Volatility / clean range
 
-IMPORTANT
-This is an offline demo simulator using generated candles. It is not connected to Pocket Option and does not receive live OTC prices. The strategy is an original rules-based interpretation of the video summary, not a verified copy of the creator's exact rules. No win rate or profit is guaranteed.
+BUY cyangwa SELL itangwa gusa iyo nibura 6/8 checks bihuye. Bitabaye ibyo ni WAIT.
 
-GITHUB PAGES
-Upload the files in this folder to a new repository folder such as /v15/ to keep older versions unchanged. Open:
-https://YOUR-USERNAME.github.io/YOUR-REPO/v15/
+Candle timeframe wahitamo: 5s, 15s, 1m.
+Expiry wahitamo: 5s, 15s, 30s, 1m.
+Manual Scan na Auto Scan birahari. Auto scan ikurikiza timer ya demo, ntabwo ihuzwa na broker candles.
+
+Testing: Gerageza demo signals nibura 200. Andika wins/losses uko biri. Ntihari guarantee ya profit cyangwa 95% win rate. Ntukoreshe demo output nk'amabwiriza yo gucuruza amafaranga nyayo.
